@@ -307,45 +307,72 @@ it can switch to **galloping**: an exponential search (Lecture 08) for how much
 of that run can be copied at once. On already sorted input, CPython finds a
 single run in $n-1$ comparisons and has nothing to merge.
 
-**What changed in CPython 3.11?** CPython adopted Munro and Wild's **Powersort**
-to choose which adjacent runs to merge first. Run detection, binary insertion
-sort, stable merging, and galloping are still part of the sort. For a list with many natural runs, merge order determines how often
-each part of the input has to pass through a merge.
+**What changed in CPython 3.11?** CPython replaced Timsort's original
+merge-ordering strategy with **Powersort**, developed by J. Ian Munro
+and Sebastian Wild.
 
-**Why does order matter?** Suppose the three runs are `A(96) | B(32) | C(32)`.
-Use the sum of the two run lengths as the cost of a merge.
+The important distinction is that Powersort does not replace the
+whole Timsort algorithm. It changes how the algorithm decides which
+adjacent natural runs to merge first. Run detection, binary insertion
+sort, stable merging, and galloping are retained.
+
+**Why does merge order matter?** Suppose the input contains three
+already-sorted runs:
+
+`A(96) | B(32) | C(32)`
+
+The cost of merging two runs is approximately the sum of their lengths.
 
 | Merge order | First merge | Final merge | Total cost |
 |---|---:|---:|---:|
 | `(A + B) + C` | 128 | 160 | 288 |
 | `A + (B + C)` | 64 | 160 | 224 |
 
-Merging the two short runs first lets the 96 items of `A` take part in only
-one merge. The table counts run lengths as a model of work. Actual comparison
-counts also depend on the values and on shortcuts such as galloping.
+Merging the two shorter runs first is cheaper because the 96 elements
+of A participate in only one merge instead of two.
 
-**How does Powersort choose?** Each boundary between two runs gets a *node
-power*. On a scale from 0 to 1, look at the two run midpoints and find the
-first binary digit where they differ. That digit's position, counting from 1,
-is the power. In the example, the midpoints are 0.30, 0.70, and 0.90. The
-`A | B` boundary has power 1 because the midpoints straddle $1/2$. The
-`B | C` boundary has power 2 because both midpoints are in the right half
-but straddle $3/4$. Higher powers sit deeper in the merge tree and are merged
-first here, so `B + C` comes before the final merge with `A`. This rule gives
-near-optimal merge cost for the distribution of run lengths.
+This is why choosing a good merge order matters.
 
-The [CPython 3.11 changelog](https://docs.python.org/3.11/whatsnew/changelog.html#python-3-11-0-alpha-1)
-records the change, and the [CPython design notes](https://github.com/python/cpython/blob/main/Objects/listsort.txt)
-explain how the run stack uses the powers.
+**How does Powersort choose?**
 
-Java uses Timsort for object arrays and dual-pivot quicksort for primitive
-arrays. In 2015, de Gouw and colleagues found a bug in OpenJDK's Timsort while
-formally verifying its run-stack invariant.
+Powersort assigns a number called *node power* to the boundary between
+each pair of adjacent runs.
 
-What this means for you: in your own programs, use `sorted()` or
-`list.sort()`, and `key=` for anything but plain values. In `dsa/sorting.py`,
-the point is that you can write the algorithms it is made of.
+To understand it, imagine placing all the runs inside a conceptual,
+perfectly balanced binary tree covering the entire input.
 
+- Each run has a midpoint.
+- Consider the normalized positions of the midpoints of two adjacent runs.
+- Their node power is the position of the first binary digit at which
+  those two positions differ.
+
+A higher node power means a deeper position in the conceptual merge
+tree, so that boundary should be merged earlier.
+
+For our example, the normalized run midpoints are:
+
+| Run | Midpoint |
+|---|---:|
+| A | 0.30 |
+| B | 0.70 |
+| C | 0.90 |
+
+The boundary powers are:
+
+- `A | B`: power 1 (their first binary fractional digits differ).
+- `B | C`: power 2 (their first digits match, but their second differ).
+
+Therefore, Powersort merges `B + C` before merging the result with A.
+
+**The main idea:** Powersort uses node powers to organize merges into
+a nearly optimal merge tree. It adapts the merge order to the sizes
+and positions of existing runs, helping avoid unnecessarily expensive
+merge schedules.
+
+The [CPython 3.11 release notes](https://docs.python.org/3.11/whatsnew/changelog.html#python-3-11-0-alpha-1)
+record this change. The
+[CPython sorting implementation notes](https://github.com/python/cpython/blob/main/Objects/listsort.txt)
+explain the merge strategy in more detail.
 :::
 
 # Implementation Notes and Deeper Analysis
@@ -944,7 +971,7 @@ compare by the key alone: a small class whose `__lt__`, `__le__`, `__gt__` and
 | **quick** | $n \log n$ | $n \log n$ | $n^2$ | $O(\log n)$ | no |
 | **heap** | $n \log n$ | $n \log n$ | $n \log n$ | $O(1)$ | no |
 | counting | $n + k$ | $n + k$ | $n + k$ | $O(n + k)$ | — |
-| Timsort | $n$ | $n \log n$ | $n \log n$ | $O(n)$ | yes |
+| Timsort + Powersort | $n$ | $n \log n$ | $n \log n$ | $O(n)$ | yes |
 
 
 Times are in comparisons (counting sort: steps), all $O(\cdot)$. Notes on the
