@@ -17,6 +17,10 @@ lang: en
 > built from — breadth first, with your queue, and depth first, with your
 > stack.
 >
+> **Study booklet:** [DSA27-L14-booklet.pdf](https://github.com/helghareeb/DSA27/blob/main/docs/pdf/DSA27-L14-booklet.pdf) —
+> graphs, their representation and importance, breadth-first and depth-first
+> search, with 30 multiple-choice and 20 essay questions, all answered.
+>
 > Slides: `DSA27-L14-slides.pdf` · Code: `dsa/graph.py` ·
 > Tests: `tests/test_graph.py` ·
 > Practise online: [Week 14 quiz and written practice](https://helghareeb.github.io/en/quizzes/dsa27/week-14/) (in [Arabic](https://helghareeb.github.io/ar/quizzes/dsa27/week-14/))

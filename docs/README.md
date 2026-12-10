@@ -86,6 +86,7 @@ Faculty of Computers and Information Sciences, Mansoura University — Fall 2026
 | Lecture 13 — slides (presented) | [`DSA27-L13-slides.pdf`](pdf/DSA27-L13-slides.pdf) |
 | Lecture 14 — handout (read this) | [`DSA27-L14-handout.pdf`](pdf/DSA27-L14-handout.pdf) |
 | Lecture 14 — slides (presented) | [`DSA27-L14-slides.pdf`](pdf/DSA27-L14-slides.pdf) |
+| Lecture 14 — study booklet (notes, 30 MCQ, 20 essay questions with answers) | [`DSA27-L14-booklet.pdf`](pdf/DSA27-L14-booklet.pdf) |
 | Lecture 15 — handout (read this) | [`DSA27-L15-handout.pdf`](pdf/DSA27-L15-handout.pdf) |
 | Lecture 15 — slides (presented) | [`DSA27-L15-slides.pdf`](pdf/DSA27-L15-slides.pdf) |
 | Course guide | [`DSA27-Course-Guide.pdf`](pdf/DSA27-Course-Guide.pdf) |
