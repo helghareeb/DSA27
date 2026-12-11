@@ -102,23 +102,41 @@ def fizzbuzz(n):
     return result
 
 
+# def is_prime(n):
+#     """True if n is a prime number.
+
+#     Numbers below 2 are not prime. It is enough to try divisors up to and
+#     including the square root of n — ask yourself why.
+
+#     is_prime(2) -> True ;  is_prime(9) -> False ;  is_prime(97) -> True
+#     """
+#     if n < 2:
+#         return False
+#     # a factor above sqrt(n) pairs with one below it, so stop at sqrt(n)
+#     d = 2
+#     while d * d <= n:
+#         if n % d == 0:
+#             return False
+#         d += 1
+#     return True
+
+#another solution
+
 def is_prime(n):
     """True if n is a prime number.
 
-    Numbers below 2 are not prime. It is enough to try divisors up to and
-    including the square root of n — ask yourself why.
-
-    is_prime(2) -> True ;  is_prime(9) -> False ;  is_prime(97) -> True
+    Numbers below 2 are not prime. It is enough to try divisors up to
+    and including the square root of n.
     """
     if n < 2:
         return False
-    # a factor above sqrt(n) pairs with one below it, so stop at sqrt(n)
-    d = 2
-    while d * d <= n:
-        if n % d == 0:
+
+    for i in range(2, int(n ** 0.5) + 1):
+        if n % i == 0:
             return False
-        d += 1
+
     return True
+
 
 
 def primes_below(n):
