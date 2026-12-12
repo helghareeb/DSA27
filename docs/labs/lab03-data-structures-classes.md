@@ -753,13 +753,19 @@ class Fraction:
         return self._num == other._num and self._den == other._den
 
     def __lt__(self, other):
+        if not isinstance(other, Fraction):
+            return NotImplemented
         return self._num * other._den < other._num * self._den
 
     def __add__(self, other):
+        if not isinstance(other, Fraction):
+            return NotImplemented
         return Fraction(self._num * other._den + other._num * self._den,
                         self._den * other._den)
 
     def __mul__(self, other):
+        if not isinstance(other, Fraction):
+            return NotImplemented
         return Fraction(self._num * other._num, self._den * other._den)
 ```
 
