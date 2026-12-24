@@ -74,7 +74,8 @@ def test_fizzbuzz():
 @pytest.mark.parametrize(
     "n,expected",
     [(-7, False), (0, False), (1, False), (2, True), (3, True), (4, False),
-     (9, False), (25, False), (97, True), (7919, True), (7917, False)],
+     (9, False), (25, False), (97, True), (7919, True), (7917, False),
+     (7921, False), (10**400, False)],
 )
 def test_is_prime(n, expected):
     assert is_prime(n) is expected

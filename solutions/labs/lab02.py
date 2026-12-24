@@ -12,6 +12,8 @@ says "raise ValueError", the tests check that you do — use
 `raise ValueError("a message that says what was wrong")`.
 """
 
+from math import isqrt
+
 # -- decisions --------------------------------------------------------------
 
 
@@ -102,41 +104,22 @@ def fizzbuzz(n):
     return result
 
 
-# def is_prime(n):
-#     """True if n is a prime number.
-
-#     Numbers below 2 are not prime. It is enough to try divisors up to and
-#     including the square root of n — ask yourself why.
-
-#     is_prime(2) -> True ;  is_prime(9) -> False ;  is_prime(97) -> True
-#     """
-#     if n < 2:
-#         return False
-#     # a factor above sqrt(n) pairs with one below it, so stop at sqrt(n)
-#     d = 2
-#     while d * d <= n:
-#         if n % d == 0:
-#             return False
-#         d += 1
-#     return True
-
-#another solution
-
 def is_prime(n):
     """True if n is a prime number.
 
-    Numbers below 2 are not prime. It is enough to try divisors up to
-    and including the square root of n.
+    Numbers below 2 are not prime. It is enough to try divisors up to and
+    including the square root of n — ask yourself why.
+
+    is_prime(2) -> True ;  is_prime(9) -> False ;  is_prime(97) -> True
     """
     if n < 2:
         return False
-
-    for i in range(2, int(n ** 0.5) + 1):
-        if n % i == 0:
+    # a factor above sqrt(n) pairs with one below it, so stop at sqrt(n);
+    # isqrt is exact for every integer, while n ** 0.5 rounds or overflows
+    for d in range(2, isqrt(n) + 1):
+        if n % d == 0:
             return False
-
     return True
-
 
 
 def primes_below(n):
