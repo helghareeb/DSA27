@@ -12,6 +12,8 @@ says "raise ValueError", the tests check that you do — use
 `raise ValueError("a message that says what was wrong")`.
 """
 
+from math import isqrt
+
 # -- decisions --------------------------------------------------------------
 
 
@@ -112,12 +114,11 @@ def is_prime(n):
     """
     if n < 2:
         return False
-    # a factor above sqrt(n) pairs with one below it, so stop at sqrt(n)
-    d = 2
-    while d * d <= n:
+    # a factor above sqrt(n) pairs with one below it, so stop at sqrt(n);
+    # isqrt is exact for every integer, while n ** 0.5 rounds or overflows
+    for d in range(2, isqrt(n) + 1):
         if n % d == 0:
             return False
-        d += 1
     return True
 
 
